@@ -79,12 +79,15 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding: 30px;
+    /* Bigger click area */
 }
 
 .balloon:hover {
-    transform: scale(1.1) !important;
     z-index: 100;
     animation-play-state: paused !important;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+    /* Glow instead of scale */
 }
 
 .balloon-svg {
