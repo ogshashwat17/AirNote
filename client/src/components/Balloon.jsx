@@ -8,10 +8,10 @@ const BalloonSVG = ({ color }) => (
         <path d="M45 110 L45 120 L55 120 L55 110 Z" fill="#555" />
         {/* Basket */}
         <rect x="42" y="120" width="16" height="12" rx="2" fill="#8B4513" />
-        {/* Hanging Envelope */}
-        <g transform="translate(42, 135) rotate(-5)">
-            <rect x="0" y="0" width="16" height="10" fill="#fff" stroke="#ccc" strokeWidth="1" />
-            <path d="M0 0 L8 6 L16 0" fill="none" stroke="#ccc" strokeWidth="1" />
+        {/* Hanging Envelope - 4x Size */}
+        <g transform="translate(30, 140) rotate(-5) scale(4)">
+            <rect x="0" y="0" width="16" height="10" fill="#fff" stroke="#ccc" strokeWidth="0.5" />
+            <path d="M0 0 L8 6 L16 0" fill="none" stroke="#ccc" strokeWidth="0.5" />
         </g>
         <line x1="50" y1="132" x2="50" y2="135" stroke="#8B4513" strokeWidth="1" />
     </svg>

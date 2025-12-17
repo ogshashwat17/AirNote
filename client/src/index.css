@@ -84,6 +84,7 @@ body {
 .balloon:hover {
     transform: scale(1.1) !important;
     z-index: 100;
+    animation-play-state: paused !important;
 }
 
 .balloon-svg {
