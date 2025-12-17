@@ -10,9 +10,13 @@ function App() {
     const [viewingMessage, setViewingMessage] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    // In production, set VITE_API_URL to your backend URL (e.g., https://airnote-server.onrender.com)
+    // In development, leave it empty to use the Vite proxy.
+    const API_BASE = import.meta.env.VITE_API_URL || '/api';
+
     const fetchMessages = async () => {
         try {
-            const res = await axios.get('/api/messages');
+            const res = await axios.get(`${API_BASE}/messages`);
             setMessages(res.data);
             if (res.data.length > 0 && loading) {
                 console.log(`Loaded ${res.data.length} balloons.`);
@@ -32,7 +36,7 @@ function App() {
 
     const handlePost = async (content) => {
         try {
-            await axios.post('/api/messages', { content });
+            await axios.post(`${API_BASE}/messages`, { content });
             await fetchMessages(); // Refresh immediately
             setIsComposing(false);
         } catch (err) {
